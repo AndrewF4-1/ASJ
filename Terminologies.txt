@@ -1,0 +1,12 @@
+Terminologies:
+- Local> Enclosing> Global> Built-in
+
+- Global: 
+score = 0  # Global
+
+def add_point():
+    global score   # Permission to modify the global 'score'
+    score += 1     # Without 'global', this would cause an error!
+
+add_point()
+print(score)  # Output: 1
