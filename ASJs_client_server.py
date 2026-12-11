@@ -11,7 +11,7 @@ class Client_Server:
     
     def connect(self):
         for attempt in range(1,self.MAX_CONNECT_ATTEMPTS+1):
-            self.socket = socket.socket(socket.AFF_INET, socket.SOCK_STREAM)#client phone to call the server
+            self.socket = socket.socket(socket.AF_INET, socket.SOCK_STREAM)#client phone to call the server
             try:
                 self.socket.connect((self.ip,self.port))
                 return 

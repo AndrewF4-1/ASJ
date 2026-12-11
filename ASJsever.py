@@ -5,7 +5,7 @@ import threading
 class ASJ_Host_Server: #Automatically Scanning Jobs
 
     def __init__(self, port):
-        if not (0<port<65335):
+        if not (0<port<65535):
             raise ValueError("Port must be between 1 and 65534")
         self.port = port
 
@@ -14,7 +14,7 @@ class ASJ_Host_Server: #Automatically Scanning Jobs
         self.clients_lock = threading.Lock()#to make sure one thread is not modifying the list of clients while another thread is iterating over it
 
 
-    def server_socket(self):
+    def start_socket(self):
         print(f'Setting up server...')
         self.server_socket.bind(('0.0.0.0',self.port))
         self.server_socket.listen()
@@ -26,8 +26,9 @@ class ASJ_Host_Server: #Automatically Scanning Jobs
             with self.clients_lock:
                     self.client_sockets.append(conn)
                     print(f'Client connected from {addr}')
-            threading.Thread(target=self.receive_data, args=(conn,addr), daemon=True).start()      
-
+            threading.Thread(target=self.receive_data, args=(conn,addr), daemon=True).start()  
+    def receive_data(self, conn, addr):    
+        pass
     # def receive_data(self):
         
 
