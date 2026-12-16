@@ -1,0 +1,12 @@
+
+CREATE DATABASE IF NOT EXISTS ASJ_
+SCHEMA;
+USE ASJ_SCHEMA;
+
+CREATE TABLE(
+    id SMALLINT AUTO_INCREMENT,
+    organization_name VARCHAR(75),
+    job_title VARCHAR(100),
+    job_description TEXT,
+
+)
